@@ -1,3 +1,9 @@
+.header {
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+}
+
 .title {
   color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
   font-size: rem(100px);
@@ -7,4 +13,47 @@
   @media (max-width: $mantine-breakpoint-md) {
     font-size: rem(50px);
   }
+}
+
+.root {
+  background-size: contain;
+  border-bottom: 0px;
+
+  @media (max-width: 600px) {
+    background-size: cover;
+    background-position: 0% 100%;
+  }
+
+  z-index: 3;
+}
+
+.banner {
+  height: 120px;
+  border-bottom: 0px;
+  margin-top: -8px;
+  position: relative;
+  z-index: 2;
+
+  @media (max-width: 600px) {
+    background-size: cover;
+    background-position: 0% 100%;
+  }
+}
+
+.logao {
+  margin: 0 auto;
+  height: 240px;
+  width: 240px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin-top: -170px;
+  position: relative;
+  z-index: 3;
+  background-color: '#00000000';
+  border-radius: 100%;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 10px 15px rgba(0, 0, 0, 0.2),
+    0 20px 25px rgba(0, 0, 0, 0.3);
 }

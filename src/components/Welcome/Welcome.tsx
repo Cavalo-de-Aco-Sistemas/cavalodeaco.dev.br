@@ -1,23 +1,47 @@
-import { Anchor, Text, Title } from '@mantine/core';
+import {
+  BackgroundImage,
+  Box,
+  Container,
+  Text,
+  Title,
+  useComputedColorScheme,
+} from '@mantine/core';
+import { ThemeMenu } from '../ThemeMenu/ThemeMenu';
+import logo from './../../img/logao.webp';
 import classes from './Welcome.module.css';
 
 export function Welcome() {
+  const colorScheme = useComputedColorScheme();
+
   return (
     <>
+      <Box h={80} w="100%" className={classes.root}>
+        <Container h="100%" className={classes.header}>
+          <ThemeMenu />
+        </Container>
+      </Box>
+      <Box
+        className={classes.banner}
+        style={{
+          background:
+            colorScheme === 'light'
+              ? 'linear-gradient(90deg, #1cb5e0 0%, #000851 100%)'
+              : 'linear-gradient(90deg, #fdbb2d 0%, #3a1c71 100%)',
+        }}
+      />
+      <BackgroundImage className={classes.logao} src={logo} />
       <Title className={classes.title} ta="center" mt={100}>
-        Welcome to{' '}
-        <Text inherit variant="gradient" component="span" gradient={{ from: 'pink', to: 'yellow' }}>
-          Mantine
+        <Text
+          inherit
+          variant="gradient"
+          component="span"
+          gradient={
+            colorScheme === 'light' ? { from: 'blue', to: 'cyan' } : { from: 'pink', to: 'yellow' }
+          }
+        >
+          CAVALO DE AÇO SISTEMAS
         </Text>
       </Title>
-      <Text c="dimmed" ta="center" size="lg" maw={580} mx="auto" mt="xl">
-        This starter Vite project includes a minimal setup, if you want to learn more on Mantine +
-        Vite integration follow{' '}
-        <Anchor href="https://mantine.dev/guides/vite/" size="lg">
-          this guide
-        </Anchor>
-        . To get started edit pages/Home.page.tsx file.
-      </Text>
     </>
   );
 }
