@@ -1,18 +1,10 @@
-import {
-  BackgroundImage,
-  Box,
-  Container,
-  Text,
-  Title,
-  useComputedColorScheme,
-} from '@mantine/core';
+import clsx from 'clsx';
+import { Box, Container, Title } from '@mantine/core';
 import { ThemeMenu } from '../ThemeMenu/ThemeMenu';
 import logo from './../../img/logao.webp';
 import classes from './Welcome.module.css';
 
 export function Welcome() {
-  const colorScheme = useComputedColorScheme();
-
   return (
     <>
       <Box h={80} w="100%" className={classes.root}>
@@ -20,27 +12,32 @@ export function Welcome() {
           <ThemeMenu />
         </Container>
       </Box>
-      <Box
-        className={classes.banner}
-        style={{
-          background:
-            colorScheme === 'light'
-              ? 'linear-gradient(90deg, #1cb5e0 0%, #000851 100%)'
-              : 'linear-gradient(90deg, #fdbb2d 0%, #3a1c71 100%)',
-        }}
-      />
-      <BackgroundImage className={classes.logao} src={logo} />
-      <Title className={classes.title} ta="center" mt={100}>
-        <Text
-          inherit
-          variant="gradient"
-          component="span"
-          gradient={
-            colorScheme === 'light' ? { from: 'blue', to: 'cyan' } : { from: 'pink', to: 'yellow' }
-          }
-        >
-          CAVALO DE AÇO SISTEMAS
-        </Text>
+      <div className={classes.metalic} />
+      <div className={classes.rank}>
+        <div className={clsx(classes.badge, classes.silver)}>
+          <span className={classes.glossy} />
+          <div className={classes.umbrella}>
+            <span className={classes.facet} />
+            <span className={classes.facet} />
+            <span className={classes.facet} />
+            <span className={classes.facet} />
+            <span className={classes.facet} />
+            <span className={classes.facet} />
+            <span className={classes.facet} />
+            <span className={classes.facet} />
+            <span className={classes.facet} />
+            <span className={classes.facet} />
+            <span className={classes.facet} />
+            <span className={classes.facet} />
+          </div>
+          <div className={classes.inner} />
+          <span className={classes.tech}>
+            <img src={logo} alt="CAVALO DE ACO SISTEMAS LTDA" className={classes.logo} />
+          </span>
+        </div>
+      </div>
+      <Title className={classes.title} ta="center" mt={-100}>
+        <span className={classes.text}>CAVALO DE AÇO SISTEMAS</span>
       </Title>
     </>
   );
