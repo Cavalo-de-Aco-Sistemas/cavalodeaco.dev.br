@@ -31,7 +31,7 @@ WORKDIR /
 COPY --from=build /code/dist /usr/share/nginx/html/prod
 
 # Config
-COPY ./nginx/nginx.conf /etc/nginx
+COPY ./nginx.conf /etc/nginx
 
 # create path
 RUN mkdir -p /var/logs/nginx
