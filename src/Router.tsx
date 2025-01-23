@@ -17,7 +17,7 @@ export function Router() {
         <Anchor target="_blank" href="https://icons8.com/icon/hfeLiQ3Olcyf/knight" c="dimmed">
           Cavalo
         </Anchor>{' '}
-        ícone por{' '}
+        favicon por{' '}
         <Anchor target="_blank" href="https://icons8.com" c="dimmed">
           Icons8
         </Anchor>
