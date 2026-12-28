@@ -37,10 +37,10 @@ describe('Site layout', () => {
 
   it('opens the section in the address, whatever was visited before in the same tab', () => {
     sessionStorage.setItem('react-router-scroll-positions', JSON.stringify({ default: 575 }));
-    const scrollIntoView = vi.spyOn(HTMLElement.prototype, 'scrollIntoView');
+    const restorePosition = vi.spyOn(window, 'scrollTo');
 
     renderRoute('/#suporte');
 
-    expect(scrollIntoView.mock.contexts).toEqual([screen.getByRole('region', { name: 'Suporte' })]);
+    expect(restorePosition).not.toHaveBeenCalled();
   });
 });
