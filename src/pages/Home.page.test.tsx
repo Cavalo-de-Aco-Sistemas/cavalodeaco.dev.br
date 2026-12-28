@@ -1,0 +1,59 @@
+import { renderRoute, screen, within } from '@test-utils';
+
+const getSection = (name: string) => screen.getByRole('region', { name });
+
+describe('Home page', () => {
+  beforeEach(() => {
+    renderRoute('/');
+  });
+
+  it('has a single main title', () => {
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  });
+
+  it('shows the logos of the five projects', () => {
+    const logos = within(getSection('Nossos projetos')).getAllByRole('img');
+    expect(logos.map((logo) => logo.getAttribute('alt'))).toEqual([
+      'Logo do Traço & Aprende: Letras e Números',
+      'Logo do Traço & Aprende: Palavras',
+      'Logo do Sofer',
+      'Logo do Talanton',
+      'Logo do Yovel',
+    ]);
+  });
+
+  it('describes only the two Traço & Aprende apps', () => {
+    const portfolio = within(getSection('Nossos projetos'));
+    const [letters, words, ...rest] = portfolio.getAllByRole('article');
+    expect(letters).toHaveTextContent('traçando letras e números');
+    expect(words).toHaveTextContent('traçando palavras inteiras');
+    expect(rest).toHaveLength(0);
+
+    const others = portfolio.getAllByRole('listitem').map((item) => item.textContent);
+    expect(others).toEqual(['Sofer', 'Talanton', 'Yovel']);
+  });
+
+  it('marks only Palavras as in development and links both apps to the policy', () => {
+    const [letters, words] = within(getSection('Nossos projetos')).getAllByRole('article');
+    expect(letters).not.toHaveTextContent('Em desenvolvimento');
+    expect(words).toHaveTextContent('Em desenvolvimento');
+    for (const card of [letters, words]) {
+      expect(within(card).getByRole('link', { name: 'Política de privacidade' })).toHaveAttribute(
+        'href',
+        '/privacidade'
+      );
+    }
+  });
+
+  it('offers support by e-mail', () => {
+    const support = getSection('Suporte');
+    expect(support).toHaveAttribute('id', 'suporte');
+    expect(
+      within(support).getByRole('link', { name: 'suporte@cavalodeaco.dev.br' })
+    ).toHaveAttribute('href', 'mailto:suporte@cavalodeaco.dev.br');
+  });
+
+  it('keeps the portfolio address', () => {
+    expect(getSection('Nossos projetos')).toHaveAttribute('id', 'portfolio');
+  });
+});
