@@ -1,47 +1,11 @@
-.rank {
-  position: relative;
+.hero {
+  /* Room for the emblem, which rises above the metal strip. */
+  padding-top: rem(56px);
+  overflow-x: clip;
 }
 
-.metalic {
-  width: 200vw;
-  height: 100px;
-  transform: translateX(-50%);
-  border-radius: 0.25em;
-  background: #666;
-  background: 
-    /* texture */
-    repeating-linear-gradient(transparent 0 13%, #ffffff02 0 calc(13% + 1px), transparent 0) 30%
-      0% / 40% 100%,
-    repeating-linear-gradient(transparent 0 7%, #ffffff03 0 calc(7% + 1px), transparent 0) 70% 0% /
-      33% 100%,
-    repeating-linear-gradient(transparent 0 11%, #ffffff02 0 calc(11% + 1px), transparent 0) -10%
-      0% / 35% 100%,
-    repeating-linear-gradient(transparent 0 17%, #ffffff04 0 calc(17% + 1px), transparent 0) 110%
-      0% / 27% 100%,
-    repeating-linear-gradient(transparent 0 13%, #00000002 0 calc(13% + 1px), transparent 0)
-      60% -10% / 33% 100%,
-    repeating-linear-gradient(transparent 0 8%, #00000002 0 calc(8% + 1px), transparent 0) 21% 2% /
-      27% 100%,
-    repeating-linear-gradient(transparent 0 8%, #00000001 0 calc(8% + 1px), transparent 0) 31% 7% /
-      19% 100%,
-    /* /texture */ /* texture? */ radial-gradient(farthest-side, #00000011, #0000 60%) 20% 50% / 50%
-      5%,
-    radial-gradient(farthest-side, #ffffff08, #0000 60%) 50% 30% / 50% 7%,
-    /* colors and shadows */ radial-gradient(100% 10% at 60% 3%, #fff1, #0000 50%),
-    radial-gradient(100% 10% at 60% 97%, #fff3, #0000 50%),
-    radial-gradient(150% 10% at 50% 99%, #0009, #0000 50%),
-    linear-gradient(#fff1, #fff0 15%, #fff1 85%, #fff3),
-    linear-gradient(#fff2, #fff0 20%, #0000 96%, #0006),
-    linear-gradient(
-      90deg,
-      #555,
-      #333 10%,
-      #ccc 33%,
-      #666 48% 52%,
-      #fff 66% 75%,
-      #555 90% 95%,
-      #ccc
-    );
+.rank {
+  position: relative;
 }
 
 .logo {
@@ -239,34 +203,34 @@
   border: 2px solid #838489;
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  flex-direction: row-reverse;
-}
-
 .title {
-  color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
-  font-size: rem(100px);
+  font-size: clamp(rem(40px), 7vw, rem(100px));
   font-weight: 900;
   letter-spacing: rem(-2px);
-
-  @media (max-width: $mantine-breakpoint-md) {
-    font-size: rem(50px);
-  }
 }
 
 .text {
+  --steel-edge: light-dark(#1f1f1f, #929292);
+  --steel-shine: light-dark(#6b6b6b, #fff);
+
   color: transparent;
-  background: linear-gradient(
-    130deg,
-    var(--mantine-color-dark-8),
-    var(--mantine-color-dark-0),
-    var(--mantine-color-dark-8)
-  );
+  background: linear-gradient(130deg, var(--steel-edge), var(--steel-shine), var(--steel-edge));
   background-clip: text;
   background-size: 200% 200%;
   animation: animation 3s ease infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.tagline {
+  max-width: rem(640px);
+  margin: var(--mantine-spacing-md) auto 0;
+  padding-inline: var(--mantine-spacing-md);
+  font-size: clamp(rem(18px), 2vw, rem(22px));
+  text-align: center;
+  text-wrap: balance;
 }
 
 @keyframes animation {
@@ -281,16 +245,4 @@
   100% {
     background-position: 10% 0%;
   }
-}
-
-.root {
-  background-size: contain;
-  border-bottom: 0px;
-
-  @media (max-width: 600px) {
-    background-size: cover;
-    background-position: 0% 100%;
-  }
-
-  z-index: 3;
 }

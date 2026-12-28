@@ -1,34 +1,35 @@
-# Mantine Vite template
+# cavalodeaco.dev.br
 
-## Features
+Site da Cavalo de Aço Sistemas: apresentação da empresa, portfólio, suporte de todos os aplicativos e a política de privacidade do Traço & Aprende.
 
-This template comes with the following features:
+Feito com Vite, React, TypeScript e [Mantine](https://mantine.dev/).
 
-- [PostCSS](https://postcss.org/) with [mantine-postcss-preset](https://mantine.dev/styles/postcss-preset)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Storybook](https://storybook.js.org/)
-- [Vitest](https://vitest.dev/) setup with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro)
-- ESLint setup with [eslint-config-mantine](https://github.com/mantinedev/eslint-config-mantine)
+## Endereços que não podem mudar
 
-## npm scripts
+Estão gravados no app e na ficha da loja:
 
-## Build and dev scripts
+- `https://cavalodeaco.dev.br/privacidade`
+- `https://cavalodeaco.dev.br/#suporte`
 
-- `dev` – start development server
-- `build` – build production version of the app
-- `preview` – locally preview production build
+## Onde mudar
 
-### Testing scripts
+- **Projetos do portfólio**: `src/components/Portfolio/projects.ts` (logos em `src/img/projects/`).
+- **Política de privacidade**: `src/content/privacy-policy.md` é uma cópia, sem nenhuma mudança, da política que está dentro do app. Atualize os dois juntos.
+- **CNPJ, e-mail e endereços das páginas**: `src/site.ts`.
 
-- `typecheck` – checks TypeScript types
-- `lint` – runs ESLint
-- `prettier:check` – checks files with Prettier
-- `vitest` – runs vitest tests
-- `vitest:watch` – starts vitest watch
-- `test` – runs `vitest`, `prettier:check`, `lint` and `typecheck` scripts
+O site não usa cookies, medição de visitas, formulários nem recursos de terceiros. Se isso mudar, ele precisa de um aviso de privacidade próprio.
 
-### Other scripts
+## Comandos
 
-- `storybook` – starts storybook dev server
-- `storybook:build` – build production storybook bundle to `storybook-static`
-- `prettier:write` – formats all files with Prettier
+- `yarn dev`: servidor de desenvolvimento
+- `yarn test`: tipos, formatação, lint, testes e build
+- `yarn build` e `yarn preview`: versão de produção
+- `yarn storybook`: catálogo de componentes
+
+## Publicação
+
+A Vercel publica a produção a cada mudança na `master` e cria um endereço de teste para cada push nas outras branches.
+
+O `vercel.json` entrega o `index.html` nos endereços que não são arquivos. Sem ele, abrir `/privacidade` direto dá erro 404.
+
+Como alternativa, em servidor próprio, `docker compose up -d --build` gera o site e o serve com o nginx (`nginx.conf`, que tem a mesma regra). Os certificados vêm de `/etc/letsencrypt` no servidor.

@@ -7,8 +7,8 @@ export function ThemeMenu() {
   return (
     <Menu shadow="md">
       <Menu.Target>
-        <ActionIcon variant="transparent" aria-label="Tema">
-          <IconSunMoon style={{ width: '70%', height: '70%' }} stroke={1.5} />
+        <ActionIcon variant="transparent" size={44} aria-label="Tema">
+          <IconSunMoon size={22} stroke={1.5} />
         </ActionIcon>
       </Menu.Target>
       <Menu.Dropdown>

@@ -1,0 +1,24 @@
+.root {
+  padding-top: rem(80px);
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    padding-top: rem(56px);
+  }
+}
+
+.title {
+  margin-bottom: var(--mantine-spacing-xl);
+  font-size: clamp(rem(28px), 4vw, rem(38px));
+  font-weight: 800;
+  letter-spacing: rem(-0.5px);
+
+  &::after {
+    content: '';
+    display: block;
+    width: rem(72px);
+    height: rem(4px);
+    margin-top: var(--mantine-spacing-sm);
+    border-radius: rem(2px);
+    background: linear-gradient(90deg, #555, #aaa 40%, #666 60%, #ccc);
+  }
+}

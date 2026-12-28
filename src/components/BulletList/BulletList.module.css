@@ -1,0 +1,6 @@
+.root {
+  display: grid;
+  gap: var(--mantine-spacing-xs);
+  margin: 0 0 var(--mantine-spacing-md);
+  padding-left: 1.25em;
+}

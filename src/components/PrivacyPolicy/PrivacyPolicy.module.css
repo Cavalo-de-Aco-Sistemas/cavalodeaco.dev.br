@@ -1,0 +1,27 @@
+.root {
+  font-size: rem(17px);
+  line-height: 1.65;
+}
+
+.title {
+  margin-bottom: var(--mantine-spacing-lg);
+  font-size: clamp(rem(28px), 4vw, rem(38px));
+  font-weight: 800;
+  letter-spacing: rem(-0.5px);
+  text-wrap: balance;
+}
+
+.heading {
+  margin-top: rem(40px);
+  margin-bottom: var(--mantine-spacing-sm);
+  font-size: rem(24px);
+}
+
+.paragraph {
+  margin-bottom: var(--mantine-spacing-md);
+  font-size: inherit;
+  line-height: inherit;
+
+  /* Keeps the line breaks of the opening block (dates, company and contact). */
+  white-space: pre-line;
+}
