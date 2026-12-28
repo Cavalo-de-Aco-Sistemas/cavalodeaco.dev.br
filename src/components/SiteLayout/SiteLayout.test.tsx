@@ -34,4 +34,13 @@ describe('Site layout', () => {
     renderRoute('/endereco-que-nao-existe');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Página não encontrada');
   });
+
+  it('opens the section in the address, whatever was visited before in the same tab', () => {
+    sessionStorage.setItem('react-router-scroll-positions', JSON.stringify({ default: 575 }));
+    const scrollIntoView = vi.spyOn(HTMLElement.prototype, 'scrollIntoView');
+
+    renderRoute('/#suporte');
+
+    expect(scrollIntoView.mock.contexts).toEqual([screen.getByRole('region', { name: 'Suporte' })]);
+  });
 });
