@@ -1,0 +1,63 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  height: rem(64px);
+
+  @media (max-width: 22.5em) {
+    gap: 0;
+  }
+}
+
+.brand,
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: rem(44px);
+  border-radius: var(--mantine-radius-sm);
+  color: var(--mantine-color-text);
+  text-decoration: none;
+
+  @mixin hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--mantine-primary-color-filled);
+    outline-offset: 2px;
+  }
+}
+
+.brand {
+  font-weight: 800;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    display: none;
+  }
+}
+
+.nav {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    justify-content: flex-start;
+    margin-left: calc(var(--mantine-spacing-xs) * -1);
+  }
+}
+
+.link {
+  padding-inline: var(--mantine-spacing-sm);
+  font-weight: 500;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    padding-inline: var(--mantine-spacing-xs);
+  }
+
+  @media (max-width: 22.5em) {
+    padding-inline: rem(5px);
+    font-size: rem(15px);
+  }
+}
