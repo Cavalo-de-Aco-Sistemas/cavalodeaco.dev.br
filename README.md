@@ -28,4 +28,8 @@ O site não usa cookies, medição de visitas, formulários nem recursos de terc
 
 ## Publicação
 
-`docker compose up -d --build` gera o site e o serve com o nginx (`nginx.conf`). Os certificados vêm de `/etc/letsencrypt` no servidor.
+A Vercel publica a produção a cada mudança na `master` e cria um endereço de teste para cada push nas outras branches.
+
+O `vercel.json` entrega o `index.html` nos endereços que não são arquivos. Sem ele, abrir `/privacidade` direto dá erro 404.
+
+Como alternativa, em servidor próprio, `docker compose up -d --build` gera o site e o serve com o nginx (`nginx.conf`, que tem a mesma regra). Os certificados vêm de `/etc/letsencrypt` no servidor.
