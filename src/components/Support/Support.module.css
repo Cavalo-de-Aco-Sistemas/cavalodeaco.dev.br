@@ -1,7 +1,7 @@
 .panel {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: rem(48px);
+  gap: rem(32px) rem(48px);
   padding: rem(40px);
   border: 1px solid var(--site-border);
   border-radius: var(--mantine-radius-lg);
@@ -13,6 +13,14 @@
     gap: var(--mantine-spacing-xl);
     padding: var(--mantine-spacing-lg);
   }
+}
+
+.appNote {
+  grid-column: 1 / -1;
+  padding-top: var(--mantine-spacing-lg);
+  border-top: 1px solid var(--site-border);
+  font-size: var(--mantine-font-size-sm);
+  line-height: var(--mantine-line-height);
 }
 
 .email {

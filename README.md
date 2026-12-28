@@ -1,6 +1,6 @@
 # cavalodeaco.dev.br
 
-Site da Cavalo de Aço Sistemas: apresentação da empresa, portfólio, suporte e política de privacidade do Traço & Aprende.
+Site da Cavalo de Aço Sistemas: apresentação da empresa, portfólio, suporte de todos os aplicativos e a política de privacidade do Traço & Aprende.
 
 Feito com Vite, React, TypeScript e [Mantine](https://mantine.dev/).
 

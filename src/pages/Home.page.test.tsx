@@ -53,6 +53,23 @@ describe('Home page', () => {
     ).toHaveAttribute('href', 'mailto:suporte@cavalodeaco.dev.br');
   });
 
+  it('gives support for every app and keeps the Traço & Aprende notes apart', () => {
+    const support = within(getSection('Suporte'));
+    expect(support.getByText(/em um dos nossos aplicativos\?/)).toBeInTheDocument();
+    expect(
+      support.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)
+    ).toEqual(['Para ajudarmos mais rápido', 'No Traço & Aprende']);
+
+    const [general, traco] = support.getAllByRole('list');
+    expect(general).not.toHaveTextContent(/criança|iPad|Traço/);
+    expect(traco).toHaveTextContent('Exportar informações técnicas');
+    expect(traco).toHaveTextContent('Não mande o backup');
+    expect(support.getByRole('link', { name: /privacidade/ })).toHaveAttribute(
+      'href',
+      '/privacidade'
+    );
+  });
+
   it('keeps the portfolio address', () => {
     expect(getSection('Nossos projetos')).toHaveAttribute('id', 'portfolio');
   });
