@@ -24,4 +24,5 @@ export const PATHS = {
   portfolio: `/#${SECTION_IDS.portfolio}`,
   support: `/#${SECTION_IDS.support}`,
   privacy: '/privacidade',
+  wordsPrivacy: `/privacidade#${PRIVACY_ANCHORS.words}`,
 } as const;

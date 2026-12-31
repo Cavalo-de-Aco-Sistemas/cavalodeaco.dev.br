@@ -3,6 +3,7 @@ import talanton from '../../img/projects/talanton.webp';
 import tracoLetras from '../../img/projects/traco-aprende-letras.webp';
 import tracoPalavras from '../../img/projects/traco-aprende-palavras.webp';
 import yovel from '../../img/projects/yovel.webp';
+import { PATHS } from '../../site';
 
 export interface ProjectLogo {
   src: string;
@@ -18,6 +19,7 @@ export interface Project {
 export interface FeaturedProject extends Project {
   description: string;
   status?: string;
+  privacyPath: string;
 }
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
@@ -26,6 +28,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     logo: { src: tracoLetras, width: 520, height: 285 },
     description:
       'Aplicativo para iPad em que a criança aprende a escrever traçando letras e números, com o dedo ou com o Apple Pencil. O app mostra por onde começar e para que lado ir, e comemora cada conquista. Funciona sem internet, não tem anúncios nem compras e não coleta dados.',
+    privacyPath: PATHS.privacy,
   },
   {
     name: 'Traço & Aprende: Palavras',
@@ -33,6 +36,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       'Aplicativo para iPad em que a criança aprende a escrever traçando palavras inteiras, com o dedo ou com o Apple Pencil. As palavras vêm em grupos, como animais, frutas, natureza e objetos, e cada uma tem a sua ilustração. Funciona sem internet, não tem anúncios nem compras e não coleta dados.',
     status: 'Em desenvolvimento',
+    privacyPath: PATHS.wordsPrivacy,
   },
 ];
 

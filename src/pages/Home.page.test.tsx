@@ -33,16 +33,14 @@ describe('Home page', () => {
     expect(others).toEqual(['Sofer', 'Talanton', 'Yovel']);
   });
 
-  it('marks only Palavras as in development and links both apps to the policy', () => {
+  it('marks only Palavras as in development and links each app to its policy', () => {
     const [letters, words] = within(getSection('Nossos projetos')).getAllByRole('article');
     expect(letters).not.toHaveTextContent('Em desenvolvimento');
     expect(words).toHaveTextContent('Em desenvolvimento');
-    for (const card of [letters, words]) {
-      expect(within(card).getByRole('link', { name: 'Política de privacidade' })).toHaveAttribute(
-        'href',
-        '/privacidade'
-      );
-    }
+    const policyLink = (card: HTMLElement) =>
+      within(card).getByRole('link', { name: 'Política de privacidade' });
+    expect(policyLink(letters)).toHaveAttribute('href', '/privacidade');
+    expect(policyLink(words)).toHaveAttribute('href', '/privacidade#palavras');
   });
 
   it('offers support by e-mail', () => {
@@ -64,6 +62,8 @@ describe('Home page', () => {
     expect(general).not.toHaveTextContent(/criança|iPad|Traço/);
     expect(traco).toHaveTextContent('Exportar informações técnicas');
     expect(traco).toHaveTextContent('Não mande o backup');
+    expect(traco).not.toHaveTextContent('Letras e Números');
+    expect(support.getByText(/de cada aplicativo Traço & Aprende/)).toBeInTheDocument();
     expect(support.getByRole('link', { name: /privacidade/ })).toHaveAttribute(
       'href',
       '/privacidade'
