@@ -1,6 +1,6 @@
 # cavalodeaco.dev.br
 
-Site da Cavalo de Aço Sistemas: apresentação da empresa, portfólio, suporte de todos os aplicativos e a política de privacidade do Traço & Aprende.
+Site da Cavalo de Aço Sistemas: apresentação da empresa, portfólio, suporte de todos os aplicativos e as políticas de privacidade do Traço & Aprende: Letras e Números e do Traço & Aprende: Palavras.
 
 Feito com Vite, React, TypeScript e [Mantine](https://mantine.dev/).
 
@@ -11,10 +11,18 @@ Estão gravados no app e na ficha da loja:
 - `https://cavalodeaco.dev.br/privacidade`
 - `https://cavalodeaco.dev.br/#suporte`
 
+A página de privacidade é a mesma para os dois aplicativos. Cada política tem também um endereço direto:
+
+- `https://cavalodeaco.dev.br/privacidade#letras-e-numeros` (é a que aparece sem a âncora)
+- `https://cavalodeaco.dev.br/privacidade#palavras`
+
 ## Onde mudar
 
 - **Projetos do portfólio**: `src/components/Portfolio/projects.ts` (logos em `src/img/projects/`).
-- **Política de privacidade**: `src/content/privacy-policy.md` é uma cópia, sem nenhuma mudança, da política que está dentro do app. Atualize os dois juntos.
+- **Políticas de privacidade**: os arquivos abaixo são cópias, sem nenhuma mudança, das políticas que estão dentro dos apps (repositório `traco-aprende`). Ao mudar uma, copie o arquivo inteiro, sem editar o texto aqui, e atualize o app e o site juntos.
+  - `src/content/privacy-policy.md`: cópia de `TracoAprende/Resources/Legal/privacy-policy.md` (Letras e Números).
+  - `src/content/privacy-policy-palavras.md`: cópia de `Apps/Palavras/Resources/Legal/privacy-policy.md` (Palavras).
+- **Política por preencher**: enquanto o texto de uma política tiver colchetes (`[data de vigência]`, por exemplo), o site não o mostra: no lugar aparece o aviso de que ela será publicada antes do lançamento. Preenchidos os dados no app e copiado o arquivo, o texto aparece sem mudar código.
 - **CNPJ, e-mail e endereços das páginas**: `src/site.ts`.
 
 O site não usa cookies, medição de visitas, formulários nem recursos de terceiros. Se isso mudar, ele precisa de um aviso de privacidade próprio.

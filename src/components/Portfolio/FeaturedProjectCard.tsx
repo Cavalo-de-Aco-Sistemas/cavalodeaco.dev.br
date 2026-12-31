@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { Anchor, Text, Title } from '@mantine/core';
-import { PATHS } from '../../site';
 import { LogoImage } from './LogoImage';
 import { FeaturedProject } from './projects';
 import classes from './Portfolio.module.css';
@@ -10,7 +9,7 @@ interface FeaturedProjectCardProps {
 }
 
 export function FeaturedProjectCard({ project }: FeaturedProjectCardProps) {
-  const { name, description, status } = project;
+  const { name, description, status, privacyPath } = project;
 
   return (
     <article className={classes.card}>
@@ -23,7 +22,7 @@ export function FeaturedProjectCard({ project }: FeaturedProjectCardProps) {
           {status && <span className={classes.status}>{status}</span>}
         </div>
         <Text className={classes.description}>{description}</Text>
-        <Anchor component={Link} to={PATHS.privacy} underline="always" className={classes.cardLink}>
+        <Anchor component={Link} to={privacyPath} underline="always" className={classes.cardLink}>
           Política de privacidade
         </Anchor>
       </div>

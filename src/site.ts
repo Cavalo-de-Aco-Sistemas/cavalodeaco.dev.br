@@ -9,10 +9,20 @@ export const SECTION_IDS = {
   support: 'suporte',
 } as const;
 
+/**
+ * Part after "#" of each app's policy inside `PATHS.privacy`. They are direct addresses: changing
+ * one breaks the links already shared.
+ */
+export const PRIVACY_ANCHORS = {
+  letters: 'letras-e-numeros',
+  words: 'palavras',
+} as const;
+
 /** Public addresses: `privacy` and `support` are recorded in the app and in its store listing. */
 export const PATHS = {
   home: '/',
   portfolio: `/#${SECTION_IDS.portfolio}`,
   support: `/#${SECTION_IDS.support}`,
   privacy: '/privacidade',
+  wordsPrivacy: `/privacidade#${PRIVACY_ANCHORS.words}`,
 } as const;

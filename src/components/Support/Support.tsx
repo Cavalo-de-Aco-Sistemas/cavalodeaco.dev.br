@@ -43,7 +43,7 @@ export function Support() {
           </Title>
           <BulletList items={TRACO_TIPS} />
           <Text inherit>
-            A política de privacidade do Traço & Aprende: Letras e Números está em{' '}
+            A política de privacidade de cada aplicativo Traço & Aprende está em{' '}
             <Anchor component={Link} to={PATHS.privacy} underline="always" inherit>
               cavalodeaco.dev.br{PATHS.privacy}
             </Anchor>

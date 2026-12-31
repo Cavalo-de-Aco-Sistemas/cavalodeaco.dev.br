@@ -1,12 +1,10 @@
 import { Fragment } from 'react';
 import { Anchor, Text, Title } from '@mantine/core';
-import policy from '../../content/privacy-policy.md?raw';
 import { COMPANY } from '../../site';
 import { BulletList } from '../BulletList/BulletList';
+import { hasUnfilledFields } from './hasUnfilledFields';
 import { MarkdownBlock, parseMarkdown } from './parseMarkdown';
 import classes from './PrivacyPolicy.module.css';
-
-const BLOCKS = parseMarkdown(policy);
 
 function linkSupportEmail(text: string) {
   return text.split(COMPANY.supportEmail).map((part, index) => (
@@ -38,10 +36,29 @@ function PolicyBlock({ block }: { block: MarkdownBlock }) {
   }
 }
 
-export function PrivacyPolicy() {
+/** Shown instead of a draft, with the same kind of title the policy will have. */
+function upcomingPolicy(appName: string): MarkdownBlock[] {
+  return [
+    { type: 'title', text: `${appName} — Política de privacidade` },
+    {
+      type: 'paragraph',
+      text: `A política do ${appName} será publicada aqui antes do lançamento do aplicativo.`,
+    },
+  ];
+}
+
+interface PrivacyPolicyProps {
+  appName: string;
+  /** Text of the policy, copied from the app. */
+  markdown: string;
+}
+
+export function PrivacyPolicy({ appName, markdown }: PrivacyPolicyProps) {
+  const blocks = hasUnfilledFields(markdown) ? upcomingPolicy(appName) : parseMarkdown(markdown);
+
   return (
     <article className={classes.root}>
-      {BLOCKS.map((block, index) => (
+      {blocks.map((block, index) => (
         <PolicyBlock key={index} block={block} />
       ))}
     </article>
