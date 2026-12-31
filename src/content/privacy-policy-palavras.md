@@ -10,7 +10,7 @@ O app funciona sem internet e não coleta nenhum dado. Tudo o que a criança faz
 
 ## Para quem é o app
 
-Para crianças que estão aprendendo a escrever palavras, em especial as de [faixa de idade], com o acompanhamento de um adulto.
+Para crianças que estão aprendendo a escrever palavras, em especial as de 6 a 8 anos, com o acompanhamento de um adulto.
 
 As configurações, os relatórios, a cópia de segurança e o cadastro de perfis, depois do primeiro, ficam atrás do acesso dos pais, que pede a resposta de uma conta de matemática. No começo a conta é uma soma como 27 + 38. Nas Configurações, um adulto pode trocá-la por uma mais fácil ou mais difícil: se a criança já sabe somar, não escolha a fácil.
 

@@ -1,4 +1,5 @@
 import { act, renderRoute, screen, toMarkdown, userEvent } from '@test-utils';
+import wordsPolicy from '../content/privacy-policy-palavras.md?raw';
 import policy from '../content/privacy-policy.md?raw';
 
 const getTab = (name: string) => screen.getByRole('tab', { name });
@@ -15,8 +16,7 @@ describe('Privacy page', () => {
     }
   );
 
-  // Holds both while the text is a draft and after it is published.
-  it('opens the Palavras policy by its own address, never with fields to fill in', () => {
+  it('shows the Palavras policy by its own address, exactly as written in the source file', () => {
     renderRoute('/privacidade#palavras');
 
     expect(getTab('Palavras')).toHaveAttribute('aria-selected', 'true');
@@ -24,7 +24,7 @@ describe('Privacy page', () => {
       'Traço & Aprende: Palavras — Política de privacidade'
     );
     expect(screen.getAllByRole('article')).toHaveLength(1);
-    expect(screen.getByRole('main').textContent).not.toMatch(/[[\]]/);
+    expect(toMarkdown(screen.getByRole('article'))).toBe(wordsPolicy);
   });
 
   it('changes the policy and the address by click', async () => {
