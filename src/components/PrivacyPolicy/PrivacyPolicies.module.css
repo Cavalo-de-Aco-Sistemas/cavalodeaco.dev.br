@@ -1,0 +1,15 @@
+.list {
+  margin-bottom: var(--mantine-spacing-xl);
+}
+
+.tab {
+  min-height: rem(48px);
+  color: var(--mantine-color-dimmed);
+  font-size: rem(16px);
+  font-weight: 500;
+
+  &[data-active] {
+    color: var(--mantine-color-text);
+    font-weight: 800;
+  }
+}

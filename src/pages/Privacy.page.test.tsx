@@ -1,25 +1,59 @@
-import { renderRoute, screen } from '@test-utils';
+import { act, renderRoute, screen, toMarkdown, userEvent } from '@test-utils';
 import policy from '../content/privacy-policy.md?raw';
 
-/** Writes the page back as Markdown, to compare it with the source character by character. */
-function toMarkdown(element: Element): string {
-  switch (element.tagName) {
-    case 'H1':
-      return `# ${element.textContent}`;
-    case 'H2':
-      return `## ${element.textContent}`;
-    case 'UL':
-      return Array.from(element.children, (item) => `- ${item.textContent}`).join('\n');
-    default:
-      return element.textContent ?? '';
-  }
-}
+const getTab = (name: string) => screen.getByRole('tab', { name });
+const getPolicyTitle = () => screen.getByRole('heading', { level: 1 });
 
 describe('Privacy page', () => {
-  it('shows the policy exactly as written in the source file', () => {
-    renderRoute('/privacidade');
-    const blocks = Array.from(screen.getByRole('article').children, toMarkdown);
-    expect(`${blocks.join('\n\n')}\n`).toBe(policy);
+  it.each(['/privacidade', '/privacidade#letras-e-numeros', '/privacidade#outro'])(
+    'shows the Letras e Números policy at %s, exactly as written in the source file',
+    (address) => {
+      renderRoute(address);
+
+      expect(getTab('Letras e Números')).toHaveAttribute('aria-selected', 'true');
+      expect(toMarkdown(screen.getByRole('article'))).toBe(policy);
+    }
+  );
+
+  // Holds both while the text is a draft and after it is published.
+  it('opens the Palavras policy by its own address, never with fields to fill in', () => {
+    renderRoute('/privacidade#palavras');
+
+    expect(getTab('Palavras')).toHaveAttribute('aria-selected', 'true');
+    expect(getPolicyTitle()).toHaveTextContent(
+      'Traço & Aprende: Palavras — Política de privacidade'
+    );
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(screen.getByRole('main').textContent).not.toMatch(/[[\]]/);
+  });
+
+  it('changes the policy and the address by click', async () => {
+    const { router } = renderRoute('/privacidade');
+
+    await userEvent.click(getTab('Palavras'));
+
+    expect(router.state.location.pathname).toBe('/privacidade');
+    expect(router.state.location.hash).toBe('#palavras');
+    expect(getPolicyTitle()).toHaveTextContent('Palavras');
+  });
+
+  it('changes the policy with the keyboard', async () => {
+    const { router } = renderRoute('/privacidade#palavras');
+
+    act(() => getTab('Palavras').focus());
+    await userEvent.keyboard('{ArrowLeft}');
+
+    expect(getTab('Letras e Números')).toHaveFocus();
+    expect(router.state.location.hash).toBe('#letras-e-numeros');
+    expect(getPolicyTitle()).toHaveTextContent('Letras e Números');
+  });
+
+  it('follows the address while the page is open', async () => {
+    const { router } = renderRoute('/privacidade#palavras');
+
+    await act(() => router.navigate('/privacidade'));
+
+    expect(getTab('Letras e Números')).toHaveAttribute('aria-selected', 'true');
   });
 
   it('has its own title and a way back', () => {
