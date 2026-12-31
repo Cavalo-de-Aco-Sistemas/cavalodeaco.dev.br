@@ -1,6 +1,6 @@
 # Traço & Aprende: Palavras — Política de privacidade
 
-Vigência: [data de vigência]
+Vigência: 27 de dezembro de 2026
 Responsável: Cavalo de Aço Sistemas, CNPJ 51.480.917/0001-71
 Contato: suporte@cavalodeaco.dev.br
 
