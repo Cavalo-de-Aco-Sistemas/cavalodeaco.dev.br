@@ -11,36 +11,42 @@ describe('Home page', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   });
 
-  it('shows the logos of the five projects', () => {
+  it('shows the logos of the six projects', () => {
     const logos = within(getSection('Nossos projetos')).getAllByRole('img');
     expect(logos.map((logo) => logo.getAttribute('alt'))).toEqual([
       'Logo do Traço & Aprende: Letras e Números',
       'Logo do Traço & Aprende: Palavras',
+      'Logo do Traço & Aprende: Desenhos',
       'Logo do Sofer',
       'Logo do Talanton',
       'Logo do Yovel',
     ]);
   });
 
-  it('describes only the two Traço & Aprende apps', () => {
+  it('describes only the three Traço & Aprende apps', () => {
     const portfolio = within(getSection('Nossos projetos'));
-    const [letters, words, ...rest] = portfolio.getAllByRole('article');
+    const [letters, words, drawings, ...rest] = portfolio.getAllByRole('article');
     expect(letters).toHaveTextContent('traçando letras e números');
     expect(words).toHaveTextContent('traçando palavras inteiras');
+    expect(drawings).toHaveTextContent('pinta desenhos');
     expect(rest).toHaveLength(0);
 
     const others = portfolio.getAllByRole('listitem').map((item) => item.textContent);
     expect(others).toEqual(['Sofer', 'Talanton', 'Yovel']);
   });
 
-  it('marks only Palavras as in development and links each app to its policy', () => {
-    const [letters, words] = within(getSection('Nossos projetos')).getAllByRole('article');
+  it('marks the apps still in development and links each app to its policy', () => {
+    const [letters, words, drawings] = within(getSection('Nossos projetos')).getAllByRole(
+      'article'
+    );
     expect(letters).not.toHaveTextContent('Em desenvolvimento');
     expect(words).toHaveTextContent('Em desenvolvimento');
+    expect(drawings).toHaveTextContent('Em desenvolvimento');
     const policyLink = (card: HTMLElement) =>
       within(card).getByRole('link', { name: 'Política de privacidade' });
     expect(policyLink(letters)).toHaveAttribute('href', '/privacidade');
     expect(policyLink(words)).toHaveAttribute('href', '/privacidade#palavras');
+    expect(policyLink(drawings)).toHaveAttribute('href', '/privacidade#desenhos');
   });
 
   it('offers support by e-mail', () => {
