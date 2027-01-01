@@ -16,6 +16,7 @@ export const SECTION_IDS = {
 export const PRIVACY_ANCHORS = {
   letters: 'letras-e-numeros',
   words: 'palavras',
+  drawings: 'desenhos',
 } as const;
 
 /** Public addresses: `privacy` and `support` are recorded in the app and in its store listing. */
@@ -25,4 +26,5 @@ export const PATHS = {
   support: `/#${SECTION_IDS.support}`,
   privacy: '/privacidade',
   wordsPrivacy: `/privacidade#${PRIVACY_ANCHORS.words}`,
+  drawingsPrivacy: `/privacidade#${PRIVACY_ANCHORS.drawings}`,
 } as const;

@@ -1,3 +1,4 @@
+import drawingsPolicy from '../../content/privacy-policy-desenhos.md?raw';
 import wordsPolicy from '../../content/privacy-policy-palavras.md?raw';
 import lettersPolicy from '../../content/privacy-policy.md?raw';
 import { PRIVACY_ANCHORS } from '../../site';
@@ -23,5 +24,11 @@ export const POLICIES: [AppPolicy, ...AppPolicy[]] = [
     label: 'Palavras',
     appName: 'Traço & Aprende: Palavras',
     markdown: wordsPolicy,
+  },
+  {
+    anchor: PRIVACY_ANCHORS.drawings,
+    label: 'Desenhos',
+    appName: 'Traço & Aprende: Desenhos',
+    markdown: drawingsPolicy,
   },
 ];

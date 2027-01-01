@@ -1,4 +1,5 @@
 import { act, renderRoute, screen, toMarkdown, userEvent } from '@test-utils';
+import drawingsPolicy from '../content/privacy-policy-desenhos.md?raw';
 import wordsPolicy from '../content/privacy-policy-palavras.md?raw';
 import policy from '../content/privacy-policy.md?raw';
 
@@ -25,6 +26,17 @@ describe('Privacy page', () => {
     );
     expect(screen.getAllByRole('article')).toHaveLength(1);
     expect(toMarkdown(screen.getByRole('article'))).toBe(wordsPolicy);
+  });
+
+  it('shows the Desenhos policy by its own address, exactly as written in the source file', () => {
+    renderRoute('/privacidade#desenhos');
+
+    expect(getTab('Desenhos')).toHaveAttribute('aria-selected', 'true');
+    expect(getPolicyTitle()).toHaveTextContent(
+      'Traço & Aprende: Desenhos — Política de privacidade'
+    );
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(toMarkdown(screen.getByRole('article'))).toBe(drawingsPolicy);
   });
 
   it('changes the policy and the address by click', async () => {
