@@ -1,6 +1,6 @@
 # Traço & Aprende: Desenhos — Política de privacidade
 
-Vigência: 27 de dezembro de 2026
+Vigência: 2 de janeiro de 2027
 Responsável: Cavalo de Aço Sistemas, CNPJ 51.480.917/0001-71
 Contato: suporte@cavalodeaco.dev.br
 
@@ -12,7 +12,7 @@ O app funciona sem internet e não coleta nenhum dado. Tudo o que a criança pin
 
 Para crianças que gostam de pintar, em especial as de até 5 anos, com o acompanhamento de um adulto.
 
-As configurações, os relatórios, a cópia de segurança, o envio de um desenho para as Fotos e o cadastro de perfis, depois do primeiro, ficam atrás do acesso dos pais, que pede a resposta de uma conta de matemática. No começo a conta é uma soma como 27 + 38. Nas Configurações, um adulto pode trocá-la por uma mais fácil ou mais difícil: se a criança já sabe somar, não escolha a fácil.
+As configurações, os relatórios, a cópia de segurança e o cadastro de perfis, depois do primeiro, ficam atrás do acesso dos pais, que pede a resposta de uma conta de matemática. No começo a conta é uma soma como 27 + 38. Nas Configurações, um adulto pode trocá-la por uma mais fácil ou mais difícil: se a criança já sabe somar, não escolha a fácil.
 
 ## O que o app guarda no iPad
 
@@ -37,7 +37,7 @@ O app não pede sobrenome, idade, data de nascimento, e-mail, telefone, foto, vo
 
 Só por decisão de um adulto, depois do acesso dos pais:
 
-- Salvar nas Fotos: vem desligado. Um adulto o liga nas Configurações, para cada criança, e mesmo ligado cada envio passa pelo acesso dos pais. O iPad pede a permissão de só acrescentar fotos: o app não vê as que já estão lá. Se as Fotos do iPad forem sincronizadas com o iCloud, a imagem vai junto.
+- Salvar nas Fotos: vem desligado. Só um adulto o liga, para cada criança, nas Configurações, que ficam atrás do acesso dos pais. Enquanto estiver ligado, a criança pode guardar um desenho nas Fotos sem passar pelo acesso de novo. O iPad pede a permissão de só acrescentar fotos: o app não vê as que já estão lá. Se as Fotos do iPad forem sincronizadas com o iCloud, a imagem vai junto.
 - Relatório em PDF: leva o nome e o resumo das pinturas de uma criança, sem as imagens.
 - Cópia de segurança (backup): leva os nomes, os ajustes, os registros de pintura e a lista dos desenhos já pintados de todas as crianças. As imagens, das obras e das pinturas em andamento, não vão. O arquivo não é criptografado: quem o tiver consegue ler. Guarde-o em lugar seguro.
 - Informações técnicas: levam a versão do app, o modelo do iPad, os recursos e ajustes em uso e quantos perfis existem, sem nome nem resultado de nenhuma criança.
